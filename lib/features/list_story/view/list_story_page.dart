@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -22,8 +23,7 @@ class ListStoryView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ListStoryBloc, ListStoryState>(
       builder: (context, state) {
-        // TODO: return correct widget based on the state.
-        return const SizedBox();
+        return Scaffold();
       },
     );
   }

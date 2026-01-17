@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:story_app_dicoding/core/constant.dart';
 
 import '../../features/auth/view/auth_view.dart';
 
@@ -20,5 +21,9 @@ class AppPages {
   static final router = GoRouter(
     routes: routes,
     initialLocation: initial,
+    redirect: (context, state) async {
+      logger.d('Redirect');
+      return null;
+    },
   );
 }

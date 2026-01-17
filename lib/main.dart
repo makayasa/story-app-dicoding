@@ -22,5 +22,19 @@ class MainApp extends StatelessWidget {
 
 ThemeData _buildTheme() {
   final baseTheme = AppTheme.lightTheme;
-  return baseTheme.copyWith(textTheme: GoogleFonts.nunitoSansTextTheme(baseTheme.textTheme));
+  final textTheme = GoogleFonts.nunitoSansTextTheme(baseTheme.textTheme);
+  return baseTheme.copyWith(
+    textTheme: textTheme,
+    inputDecorationTheme: InputDecorationTheme(
+      hintStyle: textTheme.bodyMedium!.copyWith(
+        color: baseTheme.colorScheme.secondary,
+      ),
+      labelStyle: textTheme.bodyMedium!.copyWith(
+        color: baseTheme.colorScheme.secondary,
+      ),
+      border: OutlineInputBorder(
+        borderRadius: .circular(10),
+      ),
+    ),
+  );
 }
