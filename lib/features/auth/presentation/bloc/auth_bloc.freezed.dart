@@ -55,11 +55,12 @@ extension AuthEventPatterns on AuthEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _Login value)?  login,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _CheckSession value)?  checkSession,TResult Function( _Login value)?  login,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
-return started(_that);case _Login() when login != null:
+return started(_that);case _CheckSession() when checkSession != null:
+return checkSession(_that);case _Login() when login != null:
 return login(_that);case _:
   return orElse();
 
@@ -78,11 +79,12 @@ return login(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _Login value)  login,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _CheckSession value)  checkSession,required TResult Function( _Login value)  login,}){
 final _that = this;
 switch (_that) {
 case _Started():
-return started(_that);case _Login():
+return started(_that);case _CheckSession():
+return checkSession(_that);case _Login():
 return login(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -100,11 +102,12 @@ return login(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _Login value)?  login,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _CheckSession value)?  checkSession,TResult? Function( _Login value)?  login,}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
-return started(_that);case _Login() when login != null:
+return started(_that);case _CheckSession() when checkSession != null:
+return checkSession(_that);case _Login() when login != null:
 return login(_that);case _:
   return null;
 
@@ -122,10 +125,11 @@ return login(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( String email,  String password)?  login,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  checkSession,TResult Function( String email,  String password)?  login,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
-return started();case _Login() when login != null:
+return started();case _CheckSession() when checkSession != null:
+return checkSession();case _Login() when login != null:
 return login(_that.email,_that.password);case _:
   return orElse();
 
@@ -144,10 +148,11 @@ return login(_that.email,_that.password);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( String email,  String password)  login,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  checkSession,required TResult Function( String email,  String password)  login,}) {final _that = this;
 switch (_that) {
 case _Started():
-return started();case _Login():
+return started();case _CheckSession():
+return checkSession();case _Login():
 return login(_that.email,_that.password);case _:
   throw StateError('Unexpected subclass');
 
@@ -165,10 +170,11 @@ return login(_that.email,_that.password);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( String email,  String password)?  login,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  checkSession,TResult? Function( String email,  String password)?  login,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
-return started();case _Login() when login != null:
+return started();case _CheckSession() when checkSession != null:
+return checkSession();case _Login() when login != null:
 return login(_that.email,_that.password);case _:
   return null;
 
@@ -201,6 +207,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'AuthEvent.started()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _CheckSession implements AuthEvent {
+  const _CheckSession();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckSession);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AuthEvent.checkSession()';
 }
 
 
@@ -321,12 +359,14 @@ extension AuthStatePatterns on AuthState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _Loading value)?  loading,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _Loading value)?  loading,TResult Function( _Authorized value)?  authorized,TResult Function( _Unauthorized value)?  unatuhorized,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial(_that);case _Loading() when loading != null:
-return loading(_that);case _:
+return loading(_that);case _Authorized() when authorized != null:
+return authorized(_that);case _Unauthorized() when unatuhorized != null:
+return unatuhorized(_that);case _:
   return orElse();
 
 }
@@ -344,12 +384,14 @@ return loading(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _Loading value)  loading,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _Loading value)  loading,required TResult Function( _Authorized value)  authorized,required TResult Function( _Unauthorized value)  unatuhorized,}){
 final _that = this;
 switch (_that) {
 case _Initial():
 return initial(_that);case _Loading():
-return loading(_that);case _:
+return loading(_that);case _Authorized():
+return authorized(_that);case _Unauthorized():
+return unatuhorized(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -366,12 +408,14 @@ return loading(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _Loading value)?  loading,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _Loading value)?  loading,TResult? Function( _Authorized value)?  authorized,TResult? Function( _Unauthorized value)?  unatuhorized,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial(_that);case _Loading() when loading != null:
-return loading(_that);case _:
+return loading(_that);case _Authorized() when authorized != null:
+return authorized(_that);case _Unauthorized() when unatuhorized != null:
+return unatuhorized(_that);case _:
   return null;
 
 }
@@ -388,11 +432,13 @@ return loading(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function()?  authorized,TResult Function()?  unatuhorized,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
-return loading();case _:
+return loading();case _Authorized() when authorized != null:
+return authorized();case _Unauthorized() when unatuhorized != null:
+return unatuhorized();case _:
   return orElse();
 
 }
@@ -410,11 +456,13 @@ return loading();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function()  authorized,required TResult Function()  unatuhorized,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
-return loading();case _:
+return loading();case _Authorized():
+return authorized();case _Unauthorized():
+return unatuhorized();case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -431,11 +479,13 @@ return loading();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function()?  authorized,TResult? Function()?  unatuhorized,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
-return loading();case _:
+return loading();case _Authorized() when authorized != null:
+return authorized();case _Unauthorized() when unatuhorized != null:
+return unatuhorized();case _:
   return null;
 
 }
@@ -499,6 +549,70 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'AuthState.loading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _Authorized implements AuthState {
+  const _Authorized();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Authorized);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AuthState.authorized()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _Unauthorized implements AuthState {
+  const _Unauthorized();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Unauthorized);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AuthState.unatuhorized()';
 }
 
 

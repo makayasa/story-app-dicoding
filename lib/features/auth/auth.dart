@@ -1,2 +1,2 @@
-export 'bloc/auth_bloc.dart';
-export 'view/auth_view.dart';
+export 'presentation/bloc/auth_bloc.dart';
+export 'presentation/view/auth_view.dart';

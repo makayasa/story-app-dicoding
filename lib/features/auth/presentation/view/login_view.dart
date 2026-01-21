@@ -94,8 +94,15 @@ class _LoginViewState extends State<LoginView> {
                         style: textTheme.bodyLarge,
                       ),
                       onPressed: () {
+                        // context.read<AuthBloc>().add(AuthEvent.checkSession());
+                        // return;
                         if (_formKey.currentState!.saveAndValidate()) {
-                          logger.d('login');
+                          // logger.d('login');
+                          final email = _formKey.currentState!.value['email'];
+                          final password = _formKey.currentState!.value['password'];
+                          context.read<AuthBloc>().add(
+                            AuthEvent.login(email: email, password: password),
+                          );
                         }
                       },
                     ),
