@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:story_app_dicoding/core/constant.dart';
 import 'package:story_app_dicoding/features/auth/domain/usecases/auth_usecase.dart';
@@ -16,25 +15,31 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<_CheckSession>((event, emit) async {
       logger.d('masuk check session');
       // final String? checkToken = await readToken();
-      if (true) {
+      final session = await _authUsecase.checkSession();
+      if (session == null) {
         emit(AuthState.unatuhorized());
+        logger.w('checkSession unatuhorized');
         return;
       }
       emit(AuthState.authorized());
+      logger.w('checkSession authorized');
       // await Future.delayed(Duration(seconds: 5));
     });
     // on<_Login>((event, emit) async {
     //   _authUsecase.login(email: event.email, password: event.password);
     // });
-    on<_Login>((event, emit) => _onLoginRequest(event));
+    on<_Login>((event, emit) => _onLoginRequest(event, emit));
   }
 
-  Future<void> _onLoginRequest(_Login event) async {
+  Future<void> _onLoginRequest(_Login event, Emitter emit) async {
     logger.d('test masuk onloginrequest ${event.email} ${event.password}');
     try {
-      final user = await _authUsecase.login(email: event.email, password: event.password);
+      final user = await _authUsecase.login(
+        email: event.email,
+        password: event.password,
+      );
       emit(_Authorized());
-    } catch (e) {                                                             
+    } catch (e) {
       emit(_Unauthorized());
     }
   }

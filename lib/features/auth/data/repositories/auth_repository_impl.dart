@@ -24,7 +24,6 @@ class AuthRepositoryImpl implements AuthRepository {
       final resModel = LoginResponse.fromJson(res.data);
       final user = resModel.loginResult;
       await storage.write(key: 'user', value: jsonEncode(user.toJson()));
-      await checkSession();
       return user.toEntity();
     } catch (e) {
       rethrow;
@@ -36,7 +35,7 @@ class AuthRepositoryImpl implements AuthRepository {
     // TODO: implement logout
     throw UnimplementedError();
   }
-  
+
   @override
   Future<User?> checkSession() async {
     final decode = await storage.read(key: 'user');

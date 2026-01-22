@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:story_app_dicoding/features/auth/auth.dart';
 
@@ -25,9 +24,11 @@ class ListStoryView extends StatelessWidget {
     return BlocBuilder<ListStoryBloc, ListStoryState>(
       builder: (context, state) {
         return Scaffold(
-          floatingActionButton: FloatingActionButton(onPressed: () {
-            context.read<AuthBloc>().add(AuthEvent.checkSession());
-          }),
+          floatingActionButton: FloatingActionButton(
+            onPressed: () {
+              context.read<AuthBloc>().add(AuthEvent.checkSession());
+            },
+          ),
         );
       },
     );

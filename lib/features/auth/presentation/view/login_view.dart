@@ -2,7 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
+import 'package:go_router/go_router.dart';
 import 'package:story_app_dicoding/core/constant.dart';
+import 'package:story_app_dicoding/core/routes/app_pages.dart';
 
 import '../bloc/auth_bloc.dart';
 
@@ -75,13 +77,16 @@ class _LoginViewState extends State<LoginView> {
                   const SizedBox(height: 8),
                   GestureDetector(
                     onTap: () {
-                      logger.d('to register');
+                      // logger.d('to register');
+                      context.push('/login'+AppRoutes.register);
                     },
                     child: Container(
                       margin: .only(left: 10),
                       child: Text(
                         'Buat akun',
-                        style: textTheme.titleSmall!.copyWith(color: colorScheme.tertiary),
+                        style: textTheme.titleSmall!.copyWith(
+                          color: colorScheme.tertiary,
+                        ),
                       ),
                     ),
                   ),
@@ -99,7 +104,8 @@ class _LoginViewState extends State<LoginView> {
                         if (_formKey.currentState!.saveAndValidate()) {
                           // logger.d('login');
                           final email = _formKey.currentState!.value['email'];
-                          final password = _formKey.currentState!.value['password'];
+                          final password =
+                              _formKey.currentState!.value['password'];
                           context.read<AuthBloc>().add(
                             AuthEvent.login(email: email, password: password),
                           );

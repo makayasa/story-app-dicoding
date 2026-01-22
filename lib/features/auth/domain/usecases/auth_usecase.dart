@@ -9,4 +9,9 @@ class AuthUsecase {
     final user = await repo.login(email: email, password: password);
     return user;
   }
+
+  Future<User?> checkSession() async {
+    final user = await repo.checkSession();
+    return user;
+  }
 }

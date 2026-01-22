@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../auth.dart';
 import '../view/login_view.dart';
 
 class LoginPage extends StatelessWidget {

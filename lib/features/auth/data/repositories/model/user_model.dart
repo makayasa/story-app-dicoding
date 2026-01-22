@@ -18,7 +18,8 @@ abstract class UserModel with _$UserModel {
     required String token,
   }) = _UserModel;
 
-  factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
+  factory UserModel.fromJson(Map<String, dynamic> json) =>
+      _$UserModelFromJson(json);
 
   User toEntity() => User(id: userId, name: name, token: token);
 }
