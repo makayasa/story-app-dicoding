@@ -3,18 +3,23 @@ import 'dart:convert';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:story_app_dicoding/core/constant.dart';
 import 'package:story_app_dicoding/core/network/dio_client.dart';
-import 'package:story_app_dicoding/features/auth/data/repositories/model/login_response.dart';
-import 'package:story_app_dicoding/features/auth/data/repositories/model/user_model.dart';
+import 'package:story_app_dicoding/features/auth/data/model/login_response.dart';
+import 'package:story_app_dicoding/features/auth/data/model/user_model.dart';
 import 'package:story_app_dicoding/features/auth/domain/entities/user.dart';
 import 'package:story_app_dicoding/features/auth/domain/repositories/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  final _dio = DioClient();
-  final storage = FlutterSecureStorage();
+  // final _dio = DioClient();
+  // final storage = FlutterSecureStorage();
+
+  final DioClient dioClient;
+  final FlutterSecureStorage storage;
+
+  AuthRepositoryImpl({required this.dioClient, required this.storage});
   @override
   Future<User> login({required String email, required String password}) async {
     try {
-      final res = await _dio.post(
+      final res = await dioClient.post(
         '$base_url/login',
         body: {
           'email': email,
@@ -31,9 +36,8 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<void> logout() {
-    // TODO: implement logout
-    throw UnimplementedError();
+  Future<void> logout() async {
+    await storage.delete(key: 'user');
   }
 
   @override

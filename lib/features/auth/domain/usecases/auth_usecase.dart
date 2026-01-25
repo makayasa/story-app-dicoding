@@ -10,6 +10,10 @@ class AuthUsecase {
     return user;
   }
 
+  Future<void> logout() async {
+    await repo.logout();
+  }
+
   Future<User?> checkSession() async {
     final user = await repo.checkSession();
     return user;

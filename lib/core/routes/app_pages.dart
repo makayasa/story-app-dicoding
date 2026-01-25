@@ -4,7 +4,7 @@ import 'package:story_app_dicoding/core/constant.dart';
 import 'package:story_app_dicoding/features/auth/presentation/page/register_page.dart';
 
 import '../../features/auth/auth.dart';
-import '../../features/list_story/view/view.dart';
+import '../../features/list_story/presentation/view/view.dart';
 
 part 'app_routes.dart';
 
@@ -37,11 +37,11 @@ class AppPages {
   static final router = GoRouter(
     routes: routes,
     initialLocation: initial,
-    redirect: (context, state) async {
-      // logger.d('Redirect');
-      final state = context.read<AuthBloc>().state;
-      logger.d('redirect $state');
-      return null;
-    },
+    // redirect: (context, state) async {
+    //   // logger.d('Redirect');
+    //   final state = context.read<AuthBloc>().state;
+    //   logger.d('redirect $state');
+    //   return null;
+    // },
   );
 }

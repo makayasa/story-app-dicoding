@@ -29,6 +29,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     //   _authUsecase.login(email: event.email, password: event.password);
     // });
     on<_Login>((event, emit) => _onLoginRequest(event, emit));
+    on<_Logout>((event, emit) => _logOut(emit));
   }
 
   Future<void> _onLoginRequest(_Login event, Emitter emit) async {
@@ -38,9 +39,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         email: event.email,
         password: event.password,
       );
+      logger.d('login success');
       emit(_Authorized());
     } catch (e) {
       emit(_Unauthorized());
     }
+  }
+
+  Future<void> _logOut(Emitter emit) async {
+    await _authUsecase.logout();
+    emit(_Unauthorized());
   }
 }

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:story_app_dicoding/features/auth/data/repositories/model/user_model.dart';
+import 'package:story_app_dicoding/features/auth/data/model/user_model.dart';
 
 part 'login_response.freezed.dart';
 part 'login_response.g.dart';
